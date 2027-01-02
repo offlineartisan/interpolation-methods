@@ -17,14 +17,14 @@ namespace interpol {
 template <typename T>
 using vector_a = std::vector<T,Eigen::aligned_allocator<T>>;
 
-static void __assertCustom(bool cond, std::string filename,int line,std::string condText){
+static void __assertCustom(bool cond, const char* filename, int line, const char* condText){
     if(!cond){
         std::cout <<std::endl<< filename << ":" << line << " assertion failed : " << condText <<std::endl;
         exit(EXIT_FAILURE);
     }
 }
 
-#define assertCustom(cond) __assertCustom(cond, __FILE__, __LINE__, #cond)
+#define assertCustom(cond) do { if(!(cond)) interpol::__assertCustom(false, __FILE__, __LINE__, #cond); } while(0)
 
 } // ns interpol
 

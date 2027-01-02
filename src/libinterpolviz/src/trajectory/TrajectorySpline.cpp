@@ -22,10 +22,11 @@ void TrajectorySpline::getBasePoseIndexAndSegmentScalar(uint64_t time, int &i, d
     }
     assertCustom(found);
 
-    uint64_t timeRelative = time-basePoses[0].time;
+    uint64_t timeRelative = time - basePoses[0].time;
 
-    i = timeRelative/deltaT;
-    u = fmod(timeRelative,deltaT)/deltaT;
+    uint64_t idx = timeRelative / deltaT;
+    i = static_cast<int>(idx);
+    u = static_cast<double>(timeRelative - idx * deltaT) / static_cast<double>(deltaT);
 
     if(time==timeOfLastSupportPose){//basePoses[basePoses.size()-2].time){
         u=1;

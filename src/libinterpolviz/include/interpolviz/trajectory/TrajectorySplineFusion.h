@@ -29,6 +29,7 @@ public:
 
     //overwritten
     Pose3d getPoseAt(uint64_t time) const;
+    void controlPosesUpdated(bool sampleAgain = true);
 
     EIGEN_MAKE_ALIGNED_OPERATOR_NEW
 
@@ -132,6 +133,10 @@ public:
         return evaluate(u,c0.toSophusSE3(),c1.toSophusSE3(),c2.toSophusSE3(),c3.toSophusSE3(),time, deltaT);
     }
 
+private:
+    void updateCache();
+    vector_a<Sophus::SE3d> cachedSE3;
+    vector_a<Sophus::SE3d::Tangent> cachedOmega;
 };
 
 }  // ns interpol

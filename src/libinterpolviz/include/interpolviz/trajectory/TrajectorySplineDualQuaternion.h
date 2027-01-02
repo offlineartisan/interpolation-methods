@@ -39,6 +39,7 @@ public:
 
     //overwritten
     Pose3d getPoseAt(uint64_t time) const;
+    void controlPosesUpdated(bool sampleAgain = true);
 
     bool approx;
 
@@ -119,6 +120,11 @@ public:
         return approx ? evaluateApprox(u,c0.toDualQuat(),c1.toDualQuat(),c2.toDualQuat(),c3.toDualQuat(),time, deltaT) :
                         evaluate(u,c0.toDualQuat(),c1.toDualQuat(),c2.toDualQuat(),c3.toDualQuat(),time, deltaT);
     }
+
+private:
+    void updateCache();
+    vector_a<DH1d> cachedDH;
+    vector_a<DH1Tangentd> cachedOmega;
 };
 
 } // ns interpol

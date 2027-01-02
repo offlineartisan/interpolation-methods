@@ -29,6 +29,7 @@ public:
 
     //overwritten
     Pose3d getPoseAt(uint64_t time) const;
+    void controlPosesUpdated(bool sampleAgain = true);
 
     template<typename T>
     static Pose3<T> evaluate(double u,const Pose3<T>& c0,const Pose3<T>& c1,const Pose3<T>& c2,const Pose3<T>& c3, uint64_t time, uint64_t deltaT){
@@ -115,6 +116,11 @@ public:
 
         return result;
     }
+
+private:
+    void updateCache();
+    vector_a<Eigen::Quaterniond> cachedOmega;
+    vector_a<Eigen::Vector3d> cachedDeltaPos;
 };
 
 }  // ns interpol
